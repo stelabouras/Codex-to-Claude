@@ -26,6 +26,7 @@ Usage:
 
 import argparse
 import json
+import os
 import sys
 import tomllib
 import uuid
@@ -580,6 +581,16 @@ def import_sessions(
             with open(output_file, "w", encoding="utf-8") as fh:
                 for s in serialised:
                     fh.write(s + "\n")
+            # Set file mtime to the session's original timestamp so Claude
+            # sorts imported sessions by their real date, not today's date.
+            session_ts = messages[0].get("timestamp", "")
+            if session_ts:
+                try:
+                    dt = datetime.fromisoformat(session_ts.rstrip("Z")).replace(tzinfo=timezone.utc)
+                    mtime = dt.timestamp()
+                    os.utime(output_file, (mtime, mtime))
+                except ValueError:
+                    pass
 
         # Summary line
         user_msgs = [

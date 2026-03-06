@@ -2,6 +2,8 @@
 
 A Python tool that imports your [OpenAI Codex CLI](https://github.com/openai/codex) settings and conversation history into [Claude Code](https://claude.ai/code).
 
+The tool also tries to preserve the original session timestamps for better discoverability.
+
 ## What it imports
 
 **Settings** (`~/.codex/config.toml` → `~/.claude/settings.json`):
@@ -51,6 +53,8 @@ python3 codex_to_claude.py --overwrite
 python3 codex_to_claude.py --settings-only
 python3 codex_to_claude.py --sessions-only
 ```
+
+Then on a directory of a project that you have been already working using Codex, just do `claude --resume` and pick the session you want!
 
 ## How sessions are converted
 
